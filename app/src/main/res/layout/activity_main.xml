@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F2FF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
+
+        <!-- Верхній заголовок -->
+        <TextView
+            android:id="@+id/tvCurrentSpeed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Поточна швидкість: 0.0 м/с"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#2B2140"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Блок Start / Stop -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="12dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStart"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Start"
+                android:textAllCaps="false"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:textSize="16sp"
+                app:cornerRadius="24dp"
+                app:backgroundTint="#6200EE"
+                android:textColor="@android:color/white" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Stop"
+                android:textAllCaps="false"
+                android:layout_marginStart="12dp"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:textSize="16sp"
+                app:cornerRadius="24dp"
+                app:backgroundTint="#9C27B0"
+                android:textColor="@android:color/white" />
+        </LinearLayout>
+
+        <!-- Кнопка очищення історії -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnClear"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Очистити історію"
+            android:textAllCaps="false"
+            android:layout_marginBottom="24dp"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:textSize="16sp"
+            app:cornerRadius="24dp"
+            app:backgroundTint="#512DA8"
+            android:textColor="@android:color/white" />
+
+        <!-- Підзаголовок -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Часовий діапазон:"
+            android:textSize="16sp"
+            android:textColor="#2B2140"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Кнопки діапазону -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="16dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLastHour"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Остання година"
+                android:textAllCaps="false"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textSize="14sp"
+                app:cornerRadius="24dp"
+                app:backgroundTint="#9C27B0"
+                android:textColor="@android:color/white" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLastDay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Доба"
+                android:textAllCaps="false"
+                android:layout_marginStart="8dp"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:textSize="14sp"
+                app:cornerRadius="24dp"
+                app:backgroundTint="#9C27B0"
+                android:textColor="@android:color/white" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLastWeek"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Тиждень"
+                android:textAllCaps="false"
+                android:layout_marginStart="8dp"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:textSize="14sp"
+                app:cornerRadius="24dp"
+                app:backgroundTint="#9C27B0"
+                android:textColor="@android:color/white" />
+        </LinearLayout>
+
+        <!-- Графік -->
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/chartWind"
+            android:layout_width="match_parent"
+            android:layout_height="280dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Статистика -->
+        <TextView
+            android:id="@+id/tvStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Статистика: мін = -, макс = -, сер = -, кількість = 0"
+            android:textSize="15sp"
+            android:textColor="#2B2140"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp" />
+
+    </LinearLayout>
+</ScrollView>
